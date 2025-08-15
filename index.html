@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Krishna Janmashtami - Divine Celebration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap');
+        
+        :root {
+            --peacock-blue: #005f73;
+            --peacock-green: #0a9396;
+            --peacock-teal: #94d2bd;
+            --peacock-yellow: #e9c46a;
+            --peacock-orange: #f4a261;
+            --peacock-purple: #6f42c1;
+            --peacock-dark: #001219;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: 
+                linear-gradient(135deg, var(--peacock-blue), var(--peacock-green), var(--peacock-purple)),
+                repeating-linear-gradient(45deg, 
+                    transparent 0px, 
+                    transparent 20px, 
+                    rgba(148, 210, 189, 0.1) 20px, 
+                    rgba(148, 210, 189, 0.1) 40px
+                ),
+                radial-gradient(ellipse 200px 400px at 10% 90%, var(--peacock-blue) 0%, transparent 50%),
+                radial-gradient(ellipse 300px 600px at 90% 10%, var(--peacock-green) 0%, transparent 50%),
+                radial-gradient(ellipse 250px 500px at 50% 50%, var(--peacock-purple) 0%, transparent 50%);
+            background-size: 400% 400%, 60px 60px, 100% 100%, 100% 100%, 100% 100%;
+            animation: gradientShift 15s ease infinite, featherMove 25s ease-in-out infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes featherMove {
+            0%, 100% { background-position: 0% 50%, 0% 0%, 0% 0%, 100% 100%, 50% 50%; }
+            25% { background-position: 25% 75%, 10px 10px, 10% 10%, 90% 90%, 40% 60%; }
+            50% { background-position: 50% 100%, 20px 20px, 20% 20%, 80% 80%, 60% 40%; }
+            75% { background-position: 75% 25%, 30px 10px, 30% 30%, 70% 70%, 30% 70%; }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .feather-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feather-effect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse 40px 80px at 50% 20%, var(--peacock-blue) 0%, transparent 50%),
+                radial-gradient(ellipse 30px 60px at 45% 25%, var(--peacock-green) 0%, transparent 50%),
+                radial-gradient(ellipse 35px 70px at 55% 25%, var(--peacock-purple) 0%, transparent 50%),
+                radial-gradient(ellipse 25px 50px at 40% 30%, var(--peacock-teal) 0%, transparent 50%),
+                radial-gradient(ellipse 20px 40px at 60% 30%, var(--peacock-yellow) 0%, transparent 50%),
+                radial-gradient(ellipse 15px 30px at 50% 35%, var(--peacock-orange) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 40%, var(--peacock-blue) 45%, var(--peacock-green) 50%, var(--peacock-purple) 55%, transparent 60%);
+            opacity: 0.3;
+            animation: featherFloat 20s linear infinite;
+        }
+=======
+
+        .feather-pattern {
+            background: 
+                radial-gradient(ellipse 60px 120px at 50% 0%, var(--peacock-blue) 0%, var(--peacock-green) 30%, var(--peacock-purple) 60%, transparent 100%),
+                radial-gradient(ellipse 40px 80px at 45% 10%, var(--peacock-teal) 0%, var(--peacock-yellow) 40%, transparent 70%),
+                radial-gradient(ellipse 50px 100px at 55% 10%, var(--peacock-green) 0%, var(--peacock-orange) 35%, transparent 65%),
+                linear-gradient(0deg, transparent 0%, var(--peacock-blue) 20%, var(--peacock-green) 40%, var(--peacock-purple) 60%, var(--peacock-teal) 80%, transparent 100%);
+            opacity: 0.4;
+        }
+
+        .peacock-feather-bg {
+            background: 
+                repeating-conic-gradient(from 0deg at 50% 50%, 
+                    var(--peacock-blue) 0deg 10deg,
+                    var(--peacock-green) 10deg 20deg,
+                    var(--peacock-purple) 20deg 30deg,
+                    var(--peacock-teal) 30deg 40deg,
+                    var(--peacock-yellow) 40deg 50deg,
+                    var(--peacock-orange) 50deg 60deg
+                ),
+                radial-gradient(circle at 30% 70%, var(--peacock-blue) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, var(--peacock-green) 0%, transparent 50%);
+            background-size: 200px 200px, 300px 300px, 250px 250px;
+            animation: featherRotate 30s linear infinite;
+        }
+
+        @keyframes featherRotate {
+            0% { background-position: 0% 0%, 0% 0%, 0% 0%; }
+            100% { background-position: 100% 100%, -100% 100%, 50% -50%; }
+        }
+
+        .eye-pattern {
+            position: relative;
+        }
+
+        .eye-pattern::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            width: 40px;
+            height: 40px;
+            background: 
+                radial-gradient(circle at 50% 50%, var(--peacock-dark) 0% 20%, var(--peacock-blue) 20% 40%, var(--peacock-green) 40% 60%, var(--peacock-yellow) 60% 80%, transparent 80%);
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: eyeGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes eyeGlow {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 0.9; }
+        }
+
+        @keyframes featherFloat {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .krishna-dance {
+            animation: dance 3s ease-in-out infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(2deg); }
+            50% { transform: translateY(-5px) rotate(-1deg); }
+            75% { transform: translateY(-15px) rotate(1deg); }
+        }
+
+        .flute-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px var(--peacock-yellow)); }
+            to { filter: drop-shadow(0 0 20px var(--peacock-orange)); }
+        }
+
+        .leela-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leela-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse 30px 60px at 20% 80%, var(--peacock-blue) 0%, transparent 50%),
+                radial-gradient(ellipse 40px 80px at 80% 20%, var(--peacock-green) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 0%, var(--peacock-purple) 25%, transparent 50%, var(--peacock-teal) 75%, transparent 100%);
+            opacity: 0.2;
+            animation: cardFeatherFloat 15s linear infinite;
+            z-index: 1;
+        }
+
+        .leela-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .leela-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .leela-card:hover::before {
+            opacity: 0.4;
+            animation-duration: 8s;
+        }
+
+        @keyframes cardFeatherFloat {
+            0% { transform: rotate(0deg) translateX(0px); }
+            25% { transform: rotate(90deg) translateX(10px); }
+            50% { transform: rotate(180deg) translateX(0px); }
+            75% { transform: rotate(270deg) translateX(-10px); }
+            100% { transform: rotate(360deg) translateX(0px); }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .certificate-container {
+            background: 
+                linear-gradient(135deg, var(--peacock-teal), var(--peacock-yellow)),
+                radial-gradient(ellipse 100px 200px at 10% 10%, var(--peacock-blue) 0%, transparent 50%),
+                radial-gradient(ellipse 120px 240px at 90% 90%, var(--peacock-green) 0%, transparent 50%),
+                radial-gradient(ellipse 80px 160px at 50% 50%, var(--peacock-purple) 0%, transparent 50%);
+            background-size: 100% 100%, 200px 200px, 250px 250px, 180px 180px;
+            border: 3px solid var(--peacock-purple);
+            position: relative;
+            animation: certificateFeatherShimmer 20s ease-in-out infinite;
+        }
+
+        @keyframes certificateFeatherShimmer {
+            0%, 100% { background-position: 0% 0%, 0% 0%, 100% 100%, 50% 50%; }
+            25% { background-position: 0% 0%, 50px 50px, 50% 50%, 25% 75%; }
+            50% { background-position: 0% 0%, 100px 100px, 0% 0%, 75% 25%; }
+            75% { background-position: 0% 0%, 150px 50px, 25% 75%, 60% 40%; }
+        }
+
+        .certificate-border {
+            border: 5px solid;
+            border-image: linear-gradient(45deg, var(--peacock-blue), var(--peacock-green), var(--peacock-purple), var(--peacock-orange)) 1;
+        }
+
+        .shloka-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: var(--peacock-dark);
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-feather {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--peacock-yellow) !important;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem !important;
+            }
+            
+            .leela-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .certificate-container {
+                margin: 1rem !important;
+                padding: 1rem !important;
+            }
+        }
+
+        .share-button {
+            background: linear-gradient(45deg, #25d366, #128c7e);
+            transition: all 0.3s ease;
+        }
+
+        .share-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .download-button {
+            background: linear-gradient(45deg, var(--peacock-purple), var(--peacock-blue));
+            transition: all 0.3s ease;
+        }
+
+        .download-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(111, 66, 193, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements Background -->
+    <div class="floating-elements">
+        <div class="floating-feather peacock-feather-bg" style="left: 10%; animation-delay: 0s;">🪶</div>
+        <div class="floating-feather peacock-feather-bg" style="left: 20%; animation-delay: 2s;">🪶</div>
+        <div class="floating-feather peacock-feather-bg" style="left: 30%; animation-delay: 4s;">🪶</div>
+        <div class="floating-feather peacock-feather-bg" style="left: 40%; animation-delay: 6s;">🪶</div>
+        <div class="floating-feather peacock-feather-bg" style="left: 50%; animation-delay: 8s;">🪶</div>
+        <div class="floating-feather peacock-feather-bg" style="left: 60%; animation-delay: 10s;">🪶</div>
+        <div class="floating-feather peacock-feather-bg" style="left: 70%; animation-delay: 12s;">🪶</div>
+        <div class="floating-feather peacock-feather-bg" style="left: 80%; animation-delay: 14s;">🪶</div>
+        <div class="floating-feather peacock-feather-bg" style="left: 90%; animation-delay: 16s;">🪶</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glassmorphism fixed top-0 w-full z-50 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-white">Shree Krishna</h1>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="nav-link text-white hover:text-yellow-300">Home</a>
+                <a href="#leelas" class="nav-link text-white hover:text-yellow-300">Krishna Leelas</a>
+                <a href="#geeta" class="nav-link text-white hover:text-yellow-300">Bhagavad Gita</a>
+                <a href="#certificate" class="nav-link text-white hover:text-yellow-300">Certificate</a>
+            </div>
+            <button class="md:hidden text-white text-xl" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-2">
+            <a href="#home" class="block text-white py-2">Home</a>
+            <a href="#leelas" class="block text-white py-2">Krishna Leelas</a>
+            <a href="#geeta" class="block text-white py-2">Bhagavad Gita</a>
+            <a href="#certificate" class="block text-white py-2">Certificate</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4">
+        <div class="text-center">
+            <div class="krishna-dance mb-8">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d45a12e2-e97c-48b8-af47-b7ce6291e366.png" alt="Animated Lord Krishna dancing with flute, wearing peacock feather crown, golden dhoti, and blue skin, surrounded by radiant divine light" class="mx-auto rounded-full glassmorphism p-4" />
+            </div>
+            <h1 class="hero-title text-6xl md:text-8xl font-bold text-white mb-4 font-['Dancing_Script']">
+                श्री कृष्ण जन्माष्टमी
+            </h1>
+            <p class="text-xl md:text-2xl text-white opacity-80 mb-8 flute-glow">
+                Divine Celebration of Lord Krishna's Birth
+            </p>
+            <button onclick="scrollToSection('leelas')" class="glassmorphism px-8 py-4 text-white font-semibold rounded-full hover:scale-105 transition-all duration-300">
+                Explore Krishna Leelas
+            </button>
+        </div>
+    </section>
+
+    <!-- Krishna Leelas Section -->
+    <section id="leelas" class="py-20 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold text-center text-white mb-16 font-['Dancing_Script']">
+                श्री कृष्ण लीला
+            </h2>
+            <div class="leela-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Janma Leela -->
+                <div class="leela-card glassmorphism p-6 feather-effect eye-pattern">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/23da5285-faeb-4f5c-8fd3-d7126265a612.png" alt="Baby Krishna being born in Mathura prison with divine light, Devaki and Vasudeva in prayer, celestial beings watching" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">जन्म लीला</h3>
+                    <p class="text-white opacity-80">Mathura ki kaal raat mein, Devaki ke garbh se janme the Yogeshwar Krishna. Divya prakash se bhara tha woh kamra.</p>
+                </div>
+
+                <!-- Nandgaon Agaman -->
+                <div class="leela-card glassmorphism p-6 feather-effect">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7546adcc-f4d6-433b-ac27-5be9adf79e7b.png" alt="Baby Krishna being carried by Vasudeva across Yamuna river at night, serpent Sheshnaag providing shelter from rain" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">नंदगांव आगमन</h3>
+                    <p class="text-white opacity-80">Yamuna ke kinare se Vasudeva ji le gaye Krishna ko Nandgaon. Sheshnaag ne ki thi raksha, barish mein.</p>
+                </div>
+
+                <!-- Putana Vadh -->
+                <div class="leela-card glassmorphism p-6 feather-effect eye-pattern">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/482fc038-37d2-4166-9c56-9949281ec889.png" alt="Baby Krishna defeating demoness Putana who came disguised as a nurse, showing divine power even as infant" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">पूतना वध</h3>
+                    <p class="text-white opacity-80">Rakshasi Putana aayi thi doodh pilane ke bahane. Nanhe Krishna ne kar diya uska vadh, apni divya shakti se.</p>
+                </div>
+
+                <!-- Shaktasur Vadh -->
+                <div class="leela-card glassmorphism p-6 feather-effect">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ad0a142c-0895-4cbe-9f24-fa00cf14ded6.png" alt="Young Krishna defeating demon Shaktasur who came in form of a cart, showing divine strength of toddler Krishna" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">शकटासुर वध</h3>
+                    <p class="text-white opacity-80">Shakata (bailgadi) ka roop lekar aaya tha asur. Bal Krishna ne pairo se hi kar diya uska nash.</p>
+                </div>
+
+                <!-- Trinavart Vadh -->
+                <div class="leela-card glassmorphism p-6 feather-effect eye-pattern">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b6644a3c-1be0-4c2a-87b0-f1904864ddc6.png" alt="Baby Krishna being lifted by demon Trinavart in whirlwind form, Krishna becoming heavy and defeating the demon" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">तृणावर्त वध</h3>
+                    <p class="text-white opacity-80">Andhad ka roop lekar Trinavart asur le gaya Krishna ko. Lekin Bal Krishna ne kiya apna bhar itna jyada ki gir gaya asur.</p>
+                </div>
+
+                <!-- Makhan Chori -->
+                <div class="leela-card glassmorphism p-6 feather-effect">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8634be55-6377-4bc0-a01f-d9d3d7f23427.png" alt="Young Krishna stealing butter with friends, climbing on each other's shoulders, with butter pots hanging high" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">मक्खन चोरी</h3>
+                    <p class="text-white opacity-80">Gokul ki galiyon mein famous thi Krishna ki makhan chori. Saath mein the sakha, aur masti se bhare the din.</p>
+                </div>
+
+                <!-- Ukhal Bandhan -->
+                <div class="leela-card glassmorphism p-6 feather-effect eye-pattern">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9362f614-5ade-4b56-9aec-b9c5972aaea7.png" alt="Krishna tied to a grinding stone by mother Yashoda, looking innocent with butter on his hands and face" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">उखल बंधन</h3>
+                    <p class="text-white opacity-80">Maiya Yashoda ne bandha tha Krishna ko ukhal se. Pyar aur mamta se bhara tha yeh prasang.</p>
+                </div>
+
+                <!-- Yamal Arjun Moksha -->
+                <div class="leela-card glassmorphism p-6 feather-effect eye-pattern">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dff631a2-d035-4f82-b322-e9e165ffdcdc.png" alt="Krishna pulling down two huge arjuna trees while tied to grinding stone, two celestial beings emerging from trees" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">यमलार्जुन मोक्ष</h3>
+                    <p class="text-white opacity-80">Do arjun ke pedh ke beech se nikle Krishna, aur diya moksha Nalakuber aur Manigriva ko.</p>
+                </div>
+
+                <!-- Kaliya Naag Mardan -->
+                <div class="leela-card glassmorphism p-6 feather-effect">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/78543839-0e2c-48dd-b0f0-f88f44ad3f19.png" alt="Krishna dancing on multi-headed serpent Kaliya in Yamuna river, defeating the poison-spewing snake" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">कालिया नाग मर्दन</h3>
+                    <p class="text-white opacity-80">Yamuna mein basa tha zeherila Kaliya naag. Krishna ne kiya uska mardan, aur bachaya Gokul ko.</p>
+                </div>
+
+                <!-- Govardhan Leela -->
+                <div class="leela-card glassmorphism p-6 feather-effect eye-pattern">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/574316fb-eff4-460a-8c86-d9e7da03ca0f.png" alt="Krishna lifting entire Govardhan mountain on his little finger, protecting villagers from torrential rain underneath" class="w-full h-48 object-cover rounded-lg mb-4" />
+                    <h3 class="text-2xl font-bold text-white mb-3">गोवर्धन लीला</h3>
+                    <p class="text-white opacity-80">Indra ke krodh se bachi Gokul, jab Krishna ne uthaya Govardhan parvat apni choti ungli par.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bhagavad Gita Section -->
+    <section id="geeta" class="py-20 px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl md:text-6xl font-bold text-white mb-16 font-['Dancing_Script']">
+                श्रीमद्भगवद्गीता
+            </h2>
+            <div class="glassmorphism p-8 max-w-4xl mx-auto feather-effect peacock-feather-bg">
+                <div id="shlokaContainer" class="mb-8">
+                    <p class="shloka-text text-2xl md:text-3xl mb-6" id="currentShloka">
+                        यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।<br>
+                        अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥
+                    </p>
+                    <p class="text-white text-lg md:text-xl opacity-80" id="shlokaTranslation">
+                        "Jab jab dharma ki glani hoti hai Arjun, aur adharma ka abhyuthan hota hai, tab tab main apne aap ko prantu (avatar) leta hun."
+                    </p>
+                </div>
+                <button onclick="getRandomShloka()" class="glassmorphism px-6 py-3 text-white font-semibold rounded-full hover:scale-105 transition-all duration-300 pulse-animation">
+                    नया श्लोक
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificate Section -->
+    <section id="certificate" class="py-20 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold text-center text-white mb-16 font-['Dancing_Script']">
+                Divine Certificate
+            </h2>
+            <div class="max-w-2xl mx-auto glassmorphism p-8 mb-8">
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">अपना नाम लिखें</h3>
+                <input type="text" id="userName" placeholder="आपका नाम यहाँ लिखें..." class="w-full p-4 rounded-lg border-2 border-transparent focus:border-yellow-400 outline-none bg-white/20 text-white placeholder-white/70 text-center text-xl" />
+                <button onclick="generateCertificate()" class="w-full mt-6 glassmorphism px-6 py-4 text-white font-bold rounded-lg hover:scale-105 transition-all duration-300 pulse-animation">
+                    Generate Divine Certificate
+                </button>
+            </div>
+
+            <div id="certificateResult" class="hidden">
+                <div class="certificate-container certificate-border glassmorphism p-8 max-w-4xl mx-auto feather-effect">
+                    <div class="text-center mb-8">
+                        <h1 class="text-4xl md:text-6xl font-bold text-blue-900 mb-4 font-['Dancing_Script']">
+                            Divine Certificate
+                        </h1>
+                        <div class="w-32 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mb-6"></div>
+                    </div>
+
+                    <div class="text-center mb-8">
+                        <img id="certificateImage" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/520d1548-8356-4215-827e-d9ba12daa9a9.png" alt="Divine Krishna image with peacock feathers and lotus flowers" class="mx-auto rounded-lg mb-6" />
+                    </div>
+
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-4">
+                            Shree Krishna Janmashtami Blessing
+                        </h2>
+                        <p class="text-xl md:text-2xl text-blue-800 mb-6">
+                            Ye certificate diya jata hai <span id="certificateName" class="font-bold text-purple-700"></span> ko
+                        </p>
+                        <div class="shloka-text text-lg md:text-xl text-blue-900 mb-6 bg-white/30 p-4 rounded-lg" id="certificateShloka">
+                        </div>
+                        <p class="text-lg text-blue-800" id="certificateMessage"></p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4">
+                            <button onclick="downloadCertificate()" class="download-button text-white px-6 py-3 rounded-lg font-bold hover:scale-105 transition-all duration-300">
+                                <i class="fas fa-download mr-2"></i>Download Certificate
+                            </button>
+                            <button onclick="shareCertificate()" class="share-button text-white px-6 py-3 rounded-lg font-bold hover:scale-105 transition-all duration-300">
+                                <i class="fab fa-whatsapp mr-2"></i>Share on WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4">
+        <div class="container mx-auto text-center">
+            <div class="glassmorphism p-8 feather-effect">
+                <h3 class="text-2xl font-bold text-white mb-4">राधे राधे</h3>
+                <p class="text-white opacity-80 mb-6">
+                    May Lord Krishna's blessings be with you always
+                </p>
+                <div class="w-full h-1 bg-gradient-to-r from-blue-400 via-purple-500 to-teal-400 mb-6"></div>
+                <p class="text-lg text-white font-['Dancing_Script']">
+                    Made with 💙 by <span class="font-bold text-yellow-300 text-xl">Shivam Rai</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Smooth Scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Bhagavad Gita Shlokas
+        const shlokas = [
+            {
+                sanskrit: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत। अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥",
+                translation: "Jab jab dharma ki glani hoti hai Arjun, aur adharma ka abhyuthan hota hai, tab tab main apne aap ko prantu (avatar) leta hun."
+            },
+            {
+                sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
+                translation: "Tumhara adhikar sirf karma par hai, uske fal par nahi. Karma ke fal ke liye kaam mat karo, aur akarm mein bhi asakti mat rakho."
+            },
+            {
+                sanskrit: "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥",
+                translation: "Yoga mein sthit hokar, asakti ko tyag kar karma karo Arjun. Safalta aur asafalta mein samaan raho, isi samaata ko yoga kehte hain."
+            },
+            {
+                sanskrit: "श्रद्धावान्लभते ज्ञानं तत्परः संयतेन्द्रियः। ज्ञानं लब्ध्वा परां शान्तिमचिरेणाधिगच्छति॥",
+                translation: "Shraddha rakhne wala, indriyों ko control karne wala vyakti gyan paata hai. Gyan paakar jaldi hi param shanti prapt karta hai."
+            },
+            {
+                sanskrit: "मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु। मामेवैष्यसि सत्यं ते प्रतिजाने प्रियोऽसि मे॥",
+                translation: "Mujh mein man lagao, mere bhakt bano, meri pooja karo aur mujhe pranam karo. Tum mujhe hi paoge, main tumse saccha vaada karta hun kyunki tum mere priye ho."
+            }
+        ];
+
+        function getRandomShloka() {
+            const randomIndex = Math.floor(Math.random() * shlokas.length);
+            const shloka = shlokas[randomIndex];
+            
+            document.getElementById('currentShloka').innerHTML = shloka.sanskrit;
+            document.getElementById('shlokaTranslation').textContent = shloka.translation;
+            
+            // Add animation effect
+            const container = document.getElementById('shlokaContainer');
+            container.classList.add('animate-pulse');
+            setTimeout(() => {
+                container.classList.remove('animate-pulse');
+            }, 1000);
+        }
+
+        // Certificate Generation
+        const certificateShlokas = [
+            {
+                shloka: "वासुदेवसुतं देवं कंसचाणूरमर्दनम्। देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम्॥",
+                message: "Vasudeva ke putra, devों के dev, Kansa aur Chanur ke mardan karne wale, Devaki ke paramानand Krishna ko main pranaam karta hun."
+            },
+            {
+                shloka: "कृष्णाय वासुदेवाय हरये परमात्मने। प्रणतक्लेशनाशाय गोविन्दाय नमो नमः॥",
+                message: "Krishna, Vasudeva, Hari aur Paramatma ko, jo bhakton ke kleश ko nash karte hain, Govind ko mera pranam."
+            },
+            {
+                shloka: "मुकं करोति वाचालं पङ्गुं लङ्घयते गिरिम्। यत्कृपा तमहं वन्दे परमानन्द माधवम्॥",
+                message: "Jo mook ko vachaal banate hain aur lंगड़े ko parvat langha dete hain, un kripalu Paramानand Madhav ko main pranaam karta hun."
+            }
+        ];
+
+        const certificateImages = [
+            "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f2968d18-421d-4891-9979-3a729cc23282.png",
+            "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7af1f568-0cd1-4a0c-abca-af2f03b71faf.png",
+            "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8ddb3d26-5d42-4899-b6a9-dbbaeae5c41e.png",
+            "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3f5f0e0e-de1b-4c74-a690-5f04170f6805.png"
+        ];
+
+        function generateCertificate() {
+            const userName = document.getElementById('userName').value.trim();
+            
+            if (!userName) {
+                alert('कृपया अपना नाम लिखें!');
+                return;
+            }
+
+            const randomShloka = certificateShlokas[Math.floor(Math.random() * certificateShlokas.length)];
+            const randomImage = certificateImages[Math.floor(Math.random() * certificateImages.length)];
+            
+            document.getElementById('certificateName').textContent = userName;
+            document.getElementById('certificateShloka').textContent = randomShloka.shloka;
+            document.getElementById('certificateMessage').textContent = randomShloka.message;
+            
+            const certificateImage = document.getElementById('certificateImage');
+            certificateImage.src = randomImage;
+            certificateImage.alt = `Divine blessing image for ${userName} with Krishna's divine presence, peacock feathers, and sacred symbols`;
+            
+            document.getElementById('certificateResult').classList.remove('hidden');
+            document.getElementById('certificateResult').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function downloadCertificate() {
+            // Simple download functionality
+            const certificateContent = document.querySelector('.certificate-container');
+            const userName = document.getElementById('certificateName').textContent;
+            
+            // Create a simple text version for download
+            const content = `
+DIVINE CERTIFICATE
+==================
+
+Shree Krishna Janmashtami Blessing
+
+Ye certificate diya jata hai ${userName} ko
+
+${document.getElementById('certificateShloka').textContent}
+
+${document.getElementById('certificateMessage').textContent}
+
+Radhey Radhey!
+
+Made with love by Shivam Rai
+            `;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Krishna_Certificate_${userName}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function shareCertificate() {
+            const userName = document.getElementById('certificateName').textContent;
+            const shloka = document.getElementById('certificateShloka').textContent;
+            
+            const message = `🙏 Radhe Radhe! 🙏
+
+${userName} ko mila hai Shree Krishna ka ashirwad!
+
+${shloka}
+
+Krishna Janmashtami ki hardik shubhkamnayein!
+
+🌸 Made with love by Shivam Rai 🌸`;
+            
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation to leela cards
+        document.querySelectorAll('.leela-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add initial animation to hero section
+            setTimeout(() => {
+                document.querySelector('.krishna-dance').style.animationDelay = '0s';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
+
